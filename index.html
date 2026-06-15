@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Semáforo com Imagens</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #1a202c;
+            color: white;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #2d3748;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+        }
+
+        img {
+            width: 220px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img id="semaforo" src="" alt="Semáforo">
+    <h2 id="estado">VERDE</h2>
+</div>
+
+<script>
+    // imagens geradas anteriormente (as 3 que você criou)
+    const imagens = [
+        "ChatGPT Image 15 de jun. de 2026, 07_54_52.png", // verde
+        "ChatGPT Image 15 de jun. de 2026, 07_53_59.png", // amarelo
+        "ChatGPT Image 15 de jun. de 2026, 07_52_52.png"  // vermelho
+    ];
+
+    const estados = ["VERDE", "AMARELO", "VERMELHO"];
+
+    let i = 0;
+
+    const img = document.getElementById("semaforo");
+    const estado = document.getElementById("estado");
+
+    function trocar() {
+        img.src = imagens[i];
+        estado.textContent = estados[i];
+
+        i = (i + 1) % 3;
+    }
+
+    // inicia
+    trocar();
+    setInterval(trocar, 3000);
+</script>
+
+</body>
+</html>
